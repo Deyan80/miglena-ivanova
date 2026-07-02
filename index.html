@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="bg" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Миглена Иванова — Живея, мечтая, обичам</title>
+<meta name="description" content="Миглена Иванова — стил, море и вдъхновение от Кипър.">
+
+<!-- Open Graph / Facebook -->
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Миглена Иванова — Живея, мечтая, обичам">
+<meta property="og:description" content="Морето, стилът и радостта от живота — през погледа на Миглена Иванова.">
+<meta property="og:image" content="miglena-01.jpg">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --bg: #F7F1E6;
+    --bg-alt: #EFE4D3;
+    --text: #211E19;
+    --text-soft: #56514A;
+    --accent: #2C6E7F;
+    --accent-soft: #A9C8CE;
+    --gold: #B4913F;
+    --terracotta: #C97A57;
+    --line: rgba(33,30,25,0.14);
+    --card-bg: #FFFDF9;
+    --overlay: rgba(15,30,36,0.86);
+    --font-display: 'Playfair Display', 'Georgia', serif;
+    --font-body: 'Montserrat', sans-serif;
+    --shadow: 0 20px 50px rgba(20,30,30,0.12);
+  }
+
+  [data-theme="dark"]{
+    --bg: #0D2430;
+    --bg-alt: #123141;
+    --text: #F3EEE2;
+    --text-soft: #B9C6C7;
+    --accent: #7FC3D6;
+    --accent-soft: #2E5563;
+    --gold: #D9B563;
+    --terracotta: #E3A182;
+    --line: rgba(243,238,226,0.14);
+    --card-bg: #102A38;
+    --overlay: rgba(6,14,18,0.92);
+    --shadow: 0 20px 50px rgba(0,0,0,0.4);
+  }
+
+  *{ box-sizing: border-box; }
+  html{ scroll-behavior: smooth; }
+  body{
+    margin:0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    font-weight: 400;
+    line-height: 1.7;
+    transition: background .5s ease, color .5s ease;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  [hidden]{ display:none !important; }
+
+  h1,h2,h3{
+    font-family: var(--font-display);
+    font-weight: 500;
+    margin: 0 0 .4em;
+    letter-spacing: .01em;
+  }
+
+  a{ color: inherit; }
+
+  .eyebrow{
+    font-family: var(--font-body);
+    font-size: .72rem;
+    letter-spacing: .28em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 600;
+    display:block;
+    margin-bottom: .9em;
+  }
+
+  .wrap{
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 6vw;
+  }
+
+  /* ---------- Controls ---------- */
+  .controls{
+    position: fixed;
+    top: 22px;
+    right: 22px;
+    z-index: 500;
+    display:flex;
+    gap: 10px;
+  }
+  .ctrl-btn{
+    font-family: var(--font-body);
+    font-size: .72rem;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    border: 1px solid rgba(255,255,255,0.4);
+    background: rgba(15,30,36,0.35);
+    color: #F7F1E6;
+    backdrop-filter: blur(6px);
+    padding: 10px 16px;
+    border-radius: 999px;
+    cursor: pointer;
+    display:flex;
+    align-items:center;
+    gap:8px;
+    transition: background .3s ease, transform .2s ease, border-color .3s ease;
+  }
+  .ctrl-btn:hover{ background: rgba(15,30,36,0.55); transform: translateY(-1px); }
+  .ctrl-btn:focus-visible{ outline: 2px solid var(--gold); outline-offset: 2px; }
+  [data-theme="dark"] .ctrl-btn{ border-color: rgba(255,255,255,0.25); }
+
+  /* ---------- Hero ---------- */
+  .hero{
+    position: relative;
+    min-height: 100svh;
+    display:flex;
+    align-items:flex-end;
+    overflow:hidden;
+    background: var(--bg-alt);
+  }
+  .hero-media{
+    position:absolute; inset:0;
+  }
+  .hero-media button{
+    all: unset;
+    display:block;
+    width:100%; height:100%;
+    cursor: zoom-in;
+  }
+  .hero-media img{
+    width:100%; height:100%;
+    object-fit: cover;
+    object-position: 50% 20%;
+    display:block;
+  }
+  .hero-media::after{
+    content:"";
+    position:absolute; inset:0;
+    background: linear-gradient(0deg, rgba(10,20,24,.82) 0%, rgba(10,20,24,.28) 42%, rgba(10,20,24,.12) 65%);
+    pointer-events:none;
+  }
+  .hero-content{
+    position: relative;
+    z-index: 2;
+    color: #F7F1E6;
+    padding: 0 6vw 9vh;
+    max-width: 760px;
+    pointer-events:none;
+  }
+  .hero-name{
+    font-size: clamp(2.6rem, 7vw, 5rem);
+    line-height: 1.02;
+    margin-bottom: .25em;
+  }
+  .hero-name em{ font-style: italic; color: var(--gold); }
+  .hero-motto{
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: clamp(1.05rem, 2vw, 1.4rem);
+    color: #E9E2D2;
+    max-width: 34ch;
+  }
+  .hero-tagline{
+    margin-top: 1.4em;
+    font-size: .78rem;
+    letter-spacing: .22em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  /* ---------- Wave divider (signature) ---------- */
+  .wave{
+    width:100%;
+    height: 70px;
+    display:block;
+    overflow:hidden;
+    background: var(--bg);
+  }
+  .wave svg{
+    width: 200%;
+    height: 100%;
+    animation: drift 26s linear infinite;
+  }
+  @media (prefers-reduced-motion: reduce){
+    .wave svg{ animation: none; }
+  }
+  @keyframes drift{
+    from{ transform: translateX(0); }
+    to{ transform: translateX(-50%); }
+  }
+  .wave path{ fill: var(--bg-alt); }
+
+  /* ---------- Sections ---------- */
+  section.block{
+    padding: clamp(60px, 10vh, 120px) 0;
+  }
+  .block.alt{ background: var(--bg-alt); }
+
+  .split{
+    display:grid;
+    grid-template-columns: 0.95fr 1.05fr;
+    gap: clamp(30px, 6vw, 90px);
+    align-items:center;
+  }
+  .split.reverse .split-media{ order:2; }
+  .split.reverse .split-text{ order:1; }
+
+  .split-text h2{
+    font-size: clamp(1.7rem, 3vw, 2.6rem);
+  }
+  .split-text p{
+    color: var(--text-soft);
+    font-size: 1.02rem;
+    max-width: 52ch;
+  }
+  .split-text p + p{ margin-top: 1.1em; }
+
+  .signature-line{
+    display:flex;
+    align-items:center;
+    gap: 14px;
+    margin-top: 1.6em;
+    color: var(--gold);
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 1.05rem;
+  }
+  .signature-line::before{
+    content:"";
+    width: 46px; height:1px;
+    background: var(--gold);
+    display:inline-block;
+  }
+
+  /* ---------- Gallery frame (uncropped, real-size photos) ---------- */
+  .frame{
+    position: relative;
+    border-radius: 4px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    background: var(--card-bg);
+  }
+  .frame img{
+    width: 100%;
+    height: auto;
+    display:block;
+    cursor: zoom-in;
+    transition: transform .6s ease;
+  }
+  .frame:hover img{ transform: scale(1.015); }
+  .frame-btn{
+    all: unset;
+    display:block;
+    width:100%;
+    cursor: zoom-in;
+  }
+  .frame-btn:focus-visible{ outline: 2px solid var(--gold); outline-offset: 4px; }
+  .frame-caption{
+    padding: .9em 1.1em 1em;
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: .96rem;
+    color: var(--text-soft);
+    border-top: 1px solid var(--line);
+  }
+
+  /* ---------- Gallery grid section ---------- */
+  .gallery-head{
+    text-align:center;
+    max-width: 640px;
+    margin: 0 auto 3.5em;
+  }
+  .gallery-grid{
+    display:grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: clamp(20px, 3vw, 36px);
+  }
+  .gallery-item{ position: relative; }
+
+  /* ---------- Quote strip ---------- */
+  .quote-strip{
+    padding: clamp(70px,10vh,120px) 0;
+    text-align:center;
+    background: var(--overlay);
+    color: #F4EFE3;
+    background-image: linear-gradient(160deg, rgba(44,110,127,.55), rgba(15,36,48,.9));
+  }
+  .quote-strip blockquote{
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: clamp(1.5rem, 3.4vw, 2.5rem);
+    max-width: 20ch;
+    margin: 0 auto;
+    line-height: 1.35;
+  }
+  .quote-strip cite{
+    display:block;
+    margin-top: 1.2em;
+    font-style: normal;
+    font-family: var(--font-body);
+    font-size: .74rem;
+    letter-spacing: .25em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  /* ---------- Contact ---------- */
+  .contact-grid{
+    display:grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+    max-width: 640px;
+    margin: 2.2em auto 0;
+  }
+  .social-card{
+    display:flex;
+    align-items:center;
+    gap: 14px;
+    padding: 18px 22px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--card-bg);
+    text-decoration: none;
+    color: var(--text);
+    transition: border-color .3s ease, transform .2s ease, box-shadow .3s ease;
+  }
+  .social-card:hover{
+    border-color: var(--accent);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow);
+  }
+  .social-icon{
+    flex: 0 0 auto;
+    width: 40px; height:40px;
+    border-radius: 50%;
+    display:flex; align-items:center; justify-content:center;
+    background: var(--accent);
+    color: #fff;
+    font-family: var(--font-body);
+    font-weight: 600;
+    font-size: .95rem;
+  }
+  .social-text{ text-align:left; }
+  .social-text strong{
+    display:block;
+    font-family: var(--font-display);
+    font-size: 1.02rem;
+    font-weight: 500;
+  }
+  .social-text span{
+    font-size: .78rem;
+    color: var(--text-soft);
+  }
+
+  /* ---------- Footer ---------- */
+  footer{
+    padding: 70px 0 46px;
+    text-align:center;
+  }
+  footer .eyebrow{ justify-content:center; }
+  .foot-note{
+    margin-top: 2.4em;
+    font-size: .72rem;
+    letter-spacing: .1em;
+    color: var(--text-soft);
+    opacity:.7;
+  }
+
+  /* ---------- Lightbox ---------- */
+  .lightbox{
+    position: fixed;
+    inset: 0;
+    background: rgba(6,12,15,0.94);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    z-index: 1000;
+    padding: 4vh 4vw;
+    overflow: auto;
+  }
+  .lightbox img{
+    max-width: 92vw;
+    max-height: 92vh;
+    width: auto;
+    height: auto;
+    display:block;
+    margin: auto;
+    box-shadow: 0 30px 80px rgba(0,0,0,.6);
+  }
+  .lightbox-close{
+    position: fixed;
+    top: 22px;
+    right: 22px;
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.4);
+    color: #F7F1E6;
+    width: 42px; height:42px;
+    border-radius: 50%;
+    font-size: 1.2rem;
+    cursor:pointer;
+    display:flex; align-items:center; justify-content:center;
+  }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 860px){
+    .split{ grid-template-columns: 1fr; }
+    .split.reverse .split-media{ order:1; }
+    .split.reverse .split-text{ order:2; }
+    .gallery-grid{ grid-template-columns: 1fr; }
+    .controls{ top: 14px; right: 14px; }
+    .ctrl-btn{ padding: 9px 12px; font-size: .66rem; }
+    .social-text{ text-align:left; }
+  }
+</style>
+</head>
+<body>
+
+<div class="controls">
+  <button class="ctrl-btn" id="themeToggle" aria-pressed="false">
+    <span id="themeIcon">☾</span>
+    <span class="t-bg">Тъмна тема</span>
+    <span class="t-en" hidden>Dark mode</span>
+  </button>
+  <button class="ctrl-btn" id="langToggle" aria-pressed="false">
+    <span id="langLabel">EN</span>
+  </button>
+</div>
+
+<!-- ================= HERO ================= -->
+<header class="hero">
+  <div class="hero-media">
+    <button type="button" data-lightbox="miglena-01.jpg" data-alt-bg="Миглена Иванова" data-alt-en="Miglena Ivanova" aria-label="Увеличи снимка">
+      <img src="miglena-01.jpg" alt="Миглена Иванова край морето в Кипър">
+    </button>
+  </div>
+  <div class="hero-content">
+    <span class="hero-tagline t-bg">Кипър · Стил · Морски бриз</span>
+    <span class="hero-tagline t-en" hidden>Cyprus · Style · Sea Breeze</span>
+    <h1 class="hero-name">
+      <span class="t-bg">Миглена <em>Иванова</em></span>
+      <span class="t-en" hidden>Miglena <em>Ivanova</em></span>
+    </h1>
+    <p class="hero-motto">
+      <span class="t-bg">„Живея, мечтая, обичам и се наслаждавам на живота.“</span>
+      <span class="t-en" hidden>"I live, I dream, I love, and I enjoy life."</span>
+    </p>
+  </div>
+</header>
+
+<div class="wave" aria-hidden="true">
+  <svg viewBox="0 0 2400 70" preserveAspectRatio="none">
+    <path d="M0,35 C 200,70 400,0 600,35 C 800,70 1000,0 1200,35 C 1400,70 1600,0 1800,35 C 2000,70 2200,0 2400,35
+             L2400,70 L0,70 Z"/>
+  </svg>
+</div>
+
+<!-- ================= ABOUT / PHILOSOPHY ================= -->
+<section class="block">
+  <div class="wrap split">
+    <div class="split-text">
+      <span class="eyebrow t-bg">За нея</span>
+      <span class="eyebrow t-en" hidden>About her</span>
+      <h2>
+        <span class="t-bg">Морето, тишината и изкуството да живееш</span>
+        <span class="t-en" hidden>The sea, the stillness, and the art of living</span>
+      </h2>
+      <div class="t-bg">
+        <p>Миглена Иванова живее близо до морето в Кипър — там, където утрото започва с гледка към водата, а денят се движи по свой собствен, спокоен ритъм. Завършила е висше образование, но истинската ѝ дипломa е житейската лекота, с която подхожда към всеки нов ден.</p>
+        <p>Тя определя себе си като човек, който се грижи преди всичко за собственото си равновесие — физическо и душевно. Именно затова голяма част от времето ѝ е посветена на пилатес и реформер тренировки, а дългите разходки покрай брега са нейният начин да „презареди“.</p>
+      </div>
+      <div class="t-en" hidden>
+        <p>Miglena Ivanova lives near the sea in Cyprus — where mornings begin with a view of the water, and the day moves at its own, unhurried rhythm. She holds a university degree, though her real education is the ease with which she meets every new day.</p>
+        <p>She describes herself as someone who looks after her own balance first — both physical and inner. That is why much of her time is devoted to pilates and reformer training, and long walks along the shore are her way of resetting.</p>
+      </div>
+      <p class="signature-line">
+        <span class="t-bg">Живот, подреден около онова, което наистина има значение.</span>
+        <span class="t-en" hidden>A life arranged around what truly matters.</span>
+      </p>
+    </div>
+    <div class="split-media">
+      <div class="frame">
+        <button class="frame-btn" data-lightbox="miglena-02.jpg" data-alt-bg="Миглена Иванова на реформер тренировка" data-alt-en="Miglena Ivanova during a reformer pilates session" aria-label="Увеличи снимка">
+          <img src="miglena-02.jpg" alt="Миглена Иванова на реформер тренировка">
+        </button>
+        <p class="frame-caption">
+          <span class="t-bg">Естествена красота, забелязана навсякъде.</span>
+          <span class="t-en" hidden>Natural beauty, noticed everywhere.</span>
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="wave" aria-hidden="true">
+  <svg viewBox="0 0 2400 70" preserveAspectRatio="none">
+    <path d="M0,35 C 200,0 400,70 600,35 C 800,0 1000,70 1200,35 C 1400,0 1600,70 1800,35 C 2000,0 2200,70 2400,35
+             L2400,70 L0,70 Z"/>
+  </svg>
+</div>
+
+<!-- ================= STYLE / BOUTIQUE ================= -->
+<section class="block alt">
+  <div class="wrap split reverse">
+    <div class="split-media">
+      <div class="frame">
+        <button class="frame-btn" data-lightbox="miglena-03.jpg" data-alt-bg="Миглена Иванова представя дрехи от бутик" data-alt-en="Miglena Ivanova wearing a boutique outfit" aria-label="Увеличи снимка">
+          <img src="miglena-03.jpg" alt="Миглена Иванова представя дрехи от бутик">
+        </button>
+        <p class="frame-caption">
+          <span class="t-bg">Изяществото ѝ никога не остава незабелязано.</span>
+          <span class="t-en" hidden>Her elegance never goes unnoticed.</span>
+        </p>
+      </div>
+    </div>
+    <div class="split-text">
+      <span class="eyebrow t-bg">Стил</span>
+      <span class="eyebrow t-en" hidden>Style</span>
+      <h2>
+        <span class="t-bg">От модна писта до удоволствие за душата</span>
+        <span class="t-en" hidden>From the runway to a passion of the heart</span>
+      </h2>
+      <div class="t-bg">
+        <p>Преди години Миглена е работила като професионален модел — опит, който ѝ е дал усета за линия, движение и увереност пред обектива. Днес тя носи този опит по различен начин: помага на бутици да представят колекциите си, като облича техните дрехи предимно за приятелки и близки хора от своя кръг.</p>
+        <p>Вече не е професия, а удоволствие — начин да съчетае вкус, приятелство и красота, без напрежението на индустрията.</p>
+      </div>
+      <div class="t-en" hidden>
+        <p>Years ago, Miglena worked as a professional model — an experience that gave her a natural sense of line, movement, and confidence in front of the camera. Today she carries that experience forward in a different way: helping boutiques showcase their collections by wearing their pieces, mostly for friends and people close to her.</p>
+        <p>It is no longer a profession but a pleasure — a way to combine taste, friendship, and beauty, without the pressure of the industry.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= QUOTE ================= -->
+<div class="quote-strip">
+  <div class="wrap">
+    <blockquote>
+      <span class="t-bg">„Не бързам за никъде — просто съм тук, с морето и с хубавите неща.“</span>
+      <span class="t-en" hidden>"I'm not rushing anywhere — I'm simply here, with the sea and the beautiful things."</span>
+    </blockquote>
+    <cite>
+      <span class="t-bg">Миглена Иванова</span>
+      <span class="t-en" hidden>Miglena Ivanova</span>
+    </cite>
+  </div>
+</div>
+
+<div class="wave" aria-hidden="true">
+  <svg viewBox="0 0 2400 70" preserveAspectRatio="none">
+    <path d="M0,35 C 200,70 400,0 600,35 C 800,70 1000,0 1200,35 C 1400,70 1600,0 1800,35 C 2000,70 2200,0 2400,35
+             L2400,70 L0,70 Z"/>
+  </svg>
+</div>
+
+<!-- ================= GALLERY / TRAVEL ================= -->
+<section class="block" id="gallery">
+  <div class="wrap">
+    <div class="gallery-head">
+      <span class="eyebrow t-bg" style="justify-content:center;display:flex;">Галерия</span>
+      <span class="eyebrow t-en" hidden style="justify-content:center;display:flex;">Gallery</span>
+      <h2>
+        <span class="t-bg">Всеки миг — нова глава</span>
+        <span class="t-en" hidden>Every moment — a new chapter</span>
+      </h2>
+      <p style="color:var(--text-soft)">
+        <span class="t-bg">Пътуванията и красивите мигове са другата ѝ голяма страст — начин да открива нови места, хора и настроения, без да губи усещането за дом.</span>
+        <span class="t-en" hidden>Travel and beautiful moments are her other great passion — a way of discovering new places, people, and moods, without ever losing the feeling of home.</span>
+      </p>
+    </div>
+
+    <div class="gallery-grid">
+
+      <div class="gallery-item">
+        <div class="frame">
+          <button class="frame-btn" data-lightbox="miglena-04.jpg" data-alt-bg="Миглена Иванова" data-alt-en="Miglena Ivanova" aria-label="Увеличи снимка">
+            <img src="miglena-04.jpg" alt="Миглена Иванова">
+          </button>
+          <p class="frame-caption">
+            <span class="t-bg">Красота, съчетана с усмивка.</span>
+            <span class="t-en" hidden>Beauty paired with a smile.</span>
+          </p>
+        </div>
+      </div>
+
+      <div class="gallery-item">
+        <div class="frame">
+          <button class="frame-btn" data-lightbox="miglena-05.jpg" data-alt-bg="Миглена Иванова" data-alt-en="Miglena Ivanova" aria-label="Увеличи снимка">
+            <img src="miglena-05.jpg" alt="Миглена Иванова">
+          </button>
+          <p class="frame-caption">
+            <span class="t-bg">Стил, който вдъхновява.</span>
+            <span class="t-en" hidden>Style that inspires.</span>
+          </p>
+        </div>
+      </div>
+
+      <div class="gallery-item">
+        <div class="frame">
+          <button class="frame-btn" data-lightbox="miglena-06.jpg" data-alt-bg="Миглена Иванова" data-alt-en="Miglena Ivanova" aria-label="Увеличи снимка">
+            <img src="miglena-06.jpg" alt="Миглена Иванова">
+          </button>
+          <p class="frame-caption">
+            <span class="t-bg">Грация във всяко движение.</span>
+            <span class="t-en" hidden>Grace in every movement.</span>
+          </p>
+        </div>
+      </div>
+
+      <div class="gallery-item">
+        <div class="frame">
+          <button class="frame-btn" data-lightbox="miglena-07.jpg" data-alt-bg="Миглена Иванова" data-alt-en="Miglena Ivanova" aria-label="Увеличи снимка">
+            <img src="miglena-07.jpg" alt="Миглена Иванова">
+          </button>
+          <p class="frame-caption">
+            <span class="t-bg">Красотата ѝ разказва своя история.</span>
+            <span class="t-en" hidden>Her beauty tells its own story.</span>
+          </p>
+        </div>
+      </div>
+
+      <div class="gallery-item">
+        <div class="frame">
+          <button class="frame-btn" data-lightbox="miglena-08.jpg" data-alt-bg="Миглена Иванова" data-alt-en="Miglena Ivanova" aria-label="Увеличи снимка">
+            <img src="miglena-08.jpg" alt="Миглена Иванова">
+          </button>
+          <p class="frame-caption">
+            <span class="t-bg">Излъчване, което остава в паметта.</span>
+            <span class="t-en" hidden>A presence that stays with you.</span>
+          </p>
+        </div>
+      </div>
+
+      <div class="gallery-item">
+        <div class="frame">
+          <button class="frame-btn" data-lightbox="miglena-09.jpg" data-alt-bg="Миглена Иванова" data-alt-en="Miglena Ivanova" aria-label="Увеличи снимка">
+            <img src="miglena-09.jpg" alt="Миглена Иванова">
+          </button>
+          <p class="frame-caption">
+            <span class="t-bg">Красива във всеки миг.</span>
+            <span class="t-en" hidden>Beautiful in every moment.</span>
+          </p>
+        </div>
+      </div>
+
+      <div class="gallery-item">
+        <div class="frame">
+          <button class="frame-btn" data-lightbox="miglena-10.jpg" data-alt-bg="Миглена Иванова" data-alt-en="Miglena Ivanova" aria-label="Увеличи снимка">
+            <img src="miglena-10.jpg" alt="Миглена Иванова">
+          </button>
+          <p class="frame-caption">
+            <span class="t-bg">Светлина в погледа ѝ.</span>
+            <span class="t-en" hidden>Light in her gaze.</span>
+          </p>
+        </div>
+      </div>
+
+      <div class="gallery-item">
+        <div class="frame">
+          <button class="frame-btn" data-lightbox="miglena-11.jpg" data-alt-bg="Миглена Иванова" data-alt-en="Miglena Ivanova" aria-label="Увеличи снимка">
+            <img src="miglena-11.jpg" alt="Миглена Иванова">
+          </button>
+          <p class="frame-caption">
+            <span class="t-bg">Изтънчен вкус и очарование.</span>
+            <span class="t-en" hidden>Refined taste and charm.</span>
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="wave" aria-hidden="true">
+  <svg viewBox="0 0 2400 70" preserveAspectRatio="none">
+    <path d="M0,35 C 200,0 400,70 600,35 C 800,0 1000,70 1200,35 C 1400,0 1600,70 1800,35 C 2000,0 2200,70 2400,35
+             L2400,70 L0,70 Z"/>
+  </svg>
+</div>
+
+<!-- ================= CONTACT ================= -->
+<section class="block alt" id="contact">
+  <div class="wrap" style="text-align:center;">
+    <span class="eyebrow t-bg" style="justify-content:center;display:flex;">Контакти</span>
+    <span class="eyebrow t-en" hidden style="justify-content:center;display:flex;">Contact</span>
+    <h2>
+      <span class="t-bg">Последвай нейния свят</span>
+      <span class="t-en" hidden>Follow her world</span>
+    </h2>
+    <p style="color:var(--text-soft); max-width:52ch; margin:0 auto;">
+      <span class="t-bg">Повече мигове, стил и вдъхновение — във Facebook и Instagram.</span>
+      <span class="t-en" hidden>More moments, style, and inspiration — on Facebook and Instagram.</span>
+    </p>
+
+    <div class="contact-grid">
+      <a class="social-card" href="https://www.facebook.com/miglena.ivanova.712" target="_blank" rel="noopener">
+        <span class="social-icon" aria-hidden="true">f</span>
+        <span class="social-text">
+          <strong class="t-bg">Facebook</strong>
+          <strong class="t-en" hidden>Facebook</strong>
+          <span class="t-bg">Профил на Миглена</span>
+          <span class="t-en" hidden>Miglena's profile</span>
+        </span>
+      </a>
+      <a class="social-card" href="https://www.instagram.com/miglena534/" target="_blank" rel="noopener">
+        <span class="social-icon" aria-hidden="true">IG</span>
+        <span class="social-text">
+          <strong class="t-bg">Instagram</strong>
+          <strong class="t-en" hidden>Instagram</strong>
+          <span class="t-bg">Профил на Миглена</span>
+          <span class="t-en" hidden>Miglena's profile</span>
+        </span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="wrap">
+    <span class="eyebrow t-bg">Живея, мечтая, обичам</span>
+    <span class="eyebrow t-en" hidden>Live, dream, love</span>
+    <h2>
+      <span class="t-bg">Живея, мечтая, обичам<br>и се наслаждавам на живота.</span>
+      <span class="t-en" hidden>I live, I dream, I love<br>and I enjoy life.</span>
+    </h2>
+    <p class="foot-note">© 2026 Миглена Иванова</p>
+  </div>
+</footer>
+
+<!-- ================= LIGHTBOX ================= -->
+<div class="lightbox" id="lightbox" hidden>
+  <button class="lightbox-close" id="lightboxClose" aria-label="Затвори">✕</button>
+  <img id="lightboxImg" src="" alt="">
+</div>
+
+<script>
+  (function(){
+    var root = document.documentElement;
+    var themeBtn = document.getElementById('themeToggle');
+    var themeIcon = document.getElementById('themeIcon');
+    var savedTheme = localStorage.getItem('miglena-theme');
+    if(savedTheme){ root.setAttribute('data-theme', savedTheme); }
+    function syncThemeUI(){
+      var isDark = root.getAttribute('data-theme') === 'dark';
+      themeBtn.setAttribute('aria-pressed', isDark);
+      themeIcon.textContent = isDark ? '☀' : '☾';
+    }
+    syncThemeUI();
+    themeBtn.addEventListener('click', function(){
+      var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      localStorage.setItem('miglena-theme', next);
+      syncThemeUI();
+    });
+
+    var langBtn = document.getElementById('langToggle');
+    var langLabel = document.getElementById('langLabel');
+    var savedLang = localStorage.getItem('miglena-lang') || 'bg';
+    function setLang(lang){
+      document.querySelectorAll('.t-bg').forEach(function(el){ el.hidden = (lang === 'en'); });
+      document.querySelectorAll('.t-en').forEach(function(el){ el.hidden = (lang === 'bg'); });
+      root.lang = lang;
+      langLabel.textContent = lang === 'bg' ? 'EN' : 'БГ';
+      langBtn.setAttribute('aria-pressed', lang === 'en');
+      document.title = lang === 'bg'
+        ? 'Миглена Иванова — Живея, мечтая, обичам'
+        : 'Miglena Ivanova — Live, Dream, Love';
+      localStorage.setItem('miglena-lang', lang);
+    }
+    setLang(savedLang);
+    langBtn.addEventListener('click', function(){
+      setLang(root.lang === 'bg' ? 'en' : 'bg');
+    });
+
+    // Lightbox
+    var lightbox = document.getElementById('lightbox');
+    var lightboxImg = document.getElementById('lightboxImg');
+    var lightboxClose = document.getElementById('lightboxClose');
+
+    document.querySelectorAll('[data-lightbox]').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        var src = btn.getAttribute('data-lightbox');
+        var isEn = root.lang === 'en';
+        var alt = isEn ? btn.getAttribute('data-alt-en') : btn.getAttribute('data-alt-bg');
+        lightboxImg.src = src;
+        lightboxImg.alt = alt || '';
+        lightbox.hidden = false;
+        document.body.style.overflow = 'hidden';
+      });
+    });
+    function closeLightbox(){
+      lightbox.hidden = true;
+      lightboxImg.src = '';
+      document.body.style.overflow = '';
+    }
+    lightboxClose.addEventListener('click', closeLightbox);
+    lightbox.addEventListener('click', function(e){
+      if(e.target === lightbox){ closeLightbox(); }
+    });
+    document.addEventListener('keydown', function(e){
+      if(e.key === 'Escape' && !lightbox.hidden){ closeLightbox(); }
+    });
+  })();
+</script>
+
+</body>
+</html>
